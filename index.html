@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUITAR MASTER - Đào Tạo, Showroom & Công Cụ Guitar Tương Tác</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fffbe1',
+                            100: '#fff4b6',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            gold: '#D4AF37',
+                            amberDark: '#8c5000'
+                        },
+                        darkbg: {
+                            base: '#0B0F17',
+                            card: '#131A27',
+                            border: '#232D3F',
+                            fretboard: '#1e140e'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F17;
+            color: #E2E8F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glow Effect */
+        .glow-gold {
+            box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #FFF 20%, #F59E0B 70%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* String animation when plucked */
+        .string-vibrate {
+            animation: vibrate 0.15s infinite ease-in-out;
+        }
+
+        @keyframes vibrate {
+            0% { transform: translateY(0); }
+            25% { transform: translateY(-2px); }
+            50% { transform: translateY(1px); }
+            75% { transform: translateY(-1px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Fretboard background styling */
+        .fretboard-bg {
+            background: linear-gradient(180deg, #24160c 0%, #150b05 100%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232D3F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-black">
+
+    <!-- Toast Notification System -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-darkbg-base/80 border-b border-darkbg-border transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-400 flex items-center justify-center text-black font-extrabold shadow-lg shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                    <i data-lucide="music-4" class="w-6 h-6 stroke-[2.5]"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight text-white group-hover:text-brand-400 transition-colors">
+                    GUITAR<span class="text-brand-500">MASTER</span>
+                </span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#hero" class="hover:text-brand-400 transition-colors">Trang Chủ</a>
+                <a href="#simulator" class="hover:text-brand-400 transition-colors flex items-center gap-1.5">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
+                    </span>
+                    Virtual Guitar & Chord
+                </a>
+                <a href="#courses" class="hover:text-brand-400 transition-colors">Khóa Học</a>
+                <a href="#showroom" class="hover:text-brand-400 transition-colors">Showroom</a>
+                <a href="#blog" class="hover:text-brand-400 transition-colors">Góc Guitar</a>
+                <a href="#wordpress-guide" class="hover:text-brand-400 transition-colors text-amber-400 font-semibold flex items-center gap-1">
+                    <i data-lucide="code" class="w-4 h-4"></i> Hướng Dẫn WP
+                </a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="#contact" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-black font-semibold text-sm shadow-lg shadow-brand-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+                    Đăng Ký Tư Vấn
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-darkbg-card border border-darkbg-border text-slate-300">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-darkbg-border bg-darkbg-card px-4 py-6 space-y-4">
+            <a href="#hero" class="block text-slate-200 hover:text-brand-400 font-medium">Trang Chủ</a>
+            <a href="#simulator" class="block text-slate-200 hover:text-brand-400 font-medium">Virtual Guitar & Chord</a>
+            <a href="#courses" class="block text-slate-200 hover:text-brand-400 font-medium">Khóa Học</a>
+            <a href="#showroom" class="block text-slate-200 hover:text-brand-400 font-medium">Showroom</a>
+            <a href="#blog" class="block text-slate-200 hover:text-brand-400 font-medium">Góc Guitar</a>
+            <a href="#wordpress-guide" class="block text-amber-400 font-semibold">Hướng Dẫn Dựng WordPress</a>
+            <a href="#contact" class="block w-full text-center py-2.5 rounded-xl bg-brand-500 text-black font-semibold">Đăng Ký Tư Vấn</a>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO BANNER -->
+    <section id="hero" class="relative min-h-[calc(100vh-80px)] flex items-center justify-center py-16 px-4 overflow-hidden">
+        <!-- Background Glow Orbs -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-amber-600/10 rounded-full blur-[90px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto text-center relative z-10 space-y-8">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/80 border border-brand-500/30 text-brand-400 text-xs sm:text-sm font-medium backdrop-blur-md">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Nền Tảng Đào Tạo & Mô Phỏng Guitar Hàng Đầu
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.15]">
+                Đam Mê Guitar <br>
+                <span class="text-gradient">Chạm Vào Âm Nhạc Của Riêng Bạn</span>
+            </h1>
+
+            <p class="max-w-3xl mx-auto text-slate-400 text-base sm:text-lg lg:text-xl font-normal leading-relaxed">
+                Học Guitar dễ dàng hơn bao giờ hết với bộ công cụ mô phỏng hợp âm chuẩn Web Audio, lộ trình đào tạo bài bản từ đệm hát đến Fingerstyle & Solo Guitar điện.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#simulator" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-black font-bold text-base shadow-xl shadow-brand-500/25 transition-all hover:scale-105 flex items-center justify-center gap-2">
+                    <i data-lucide="play-circle" class="w-5 h-5"></i> Trải Nghiệm Virtual Guitar
+                </a>
+                <a href="#courses" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-darkbg-card border border-darkbg-border hover:border-brand-500/50 text-white font-semibold text-base transition-all hover:bg-slate-800 flex items-center justify-center gap-2">
+                    <i data-lucide="book-open" class="w-5 h-5 text-brand-400"></i> Khám Phá Khóa Học
+                </a>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="pt-12 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto border-t border-darkbg-border/60">
+                <div class="text-center">
+                    <div class="text-3xl font-extrabold text-white">5,000+</div>
+                    <div class="text-xs text-slate-400 mt-1">Học viên tốt nghiệp</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-extrabold text-brand-400">100%</div>
+                    <div class="text-xs text-slate-400 mt-1">Âm thanh Real-time WebAudio</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-extrabold text-white">20+</div>
+                    <div class="text-xs text-slate-400 mt-1">Mẫu Guitar Showroom</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-extrabold text-brand-400">4.9/5</div>
+                    <div class="text-xs text-slate-400 mt-1">Đánh giá hài lòng</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: VIRTUAL GUITAR, CHORD FINDER & TUNER SIMULATOR -->
+    <section id="simulator" class="py-20 px-4 bg-slate-950 border-y border-darkbg-border relative">
+        <div class="max-w-6xl mx-auto space-y-10">
+            <!-- Header -->
+            <div class="text-center space-y-3">
+                <div class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Công Cụ Tương Tác Trực Tuyến</div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Virtual Guitar & Chord Finder</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+                    Thử nghiệm bấm hợp âm, nghe âm thanh chuẩn và chỉnh dây đàn trực tiếp ngay trên trình duyệt mà không cần cài đặt ứng dụng.
+                </p>
+            </div>
+
+            <!-- Interactive App Wrapper -->
+            <div class="bg-darkbg-card border border-darkbg-border rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                
+                <!-- Tool Switcher Tabs -->
+                <div class="flex justify-center border-b border-darkbg-border mb-8">
+                    <div class="flex gap-2 p-1 bg-slate-900 rounded-xl border border-darkbg-border">
+                        <button id="tab-chord-btn" onclick="switchSimTab('chord')" class="px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-brand-500 text-black shadow-md">
+                            <i data-lucide="music" class="w-4 h-4 inline-block mr-1"></i> Bộ Tìm Hợp Âm & Đệm Đàn
+                        </button>
+                        <button id="tab-tuner-btn" onclick="switchSimTab('tuner')" class="px-6 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white">
+                            <i data-lucide="sliders" class="w-4 h-4 inline-block mr-1"></i> Chỉnh Dây Đàn (Tuner)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VIEW 1: CHORD FINDER & FRETBOARD STRUMMER -->
+                <div id="sim-chord-view" class="space-y-8">
+                    <!-- Chord Selector Buttons -->
+                    <div>
+                        <label class="block text-xs text-slate-400 uppercase font-semibold tracking-wider mb-3 text-center sm:text-left">
+                            Chọn Hợp Âm Muốn Học / Phát Âm Thanh:
+                        </label>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-2.5" id="chord-buttons-container">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Chord Info Header & Actions -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-slate-900/90 border border-darkbg-border">
+                        <div>
+                            <span class="text-xs text-brand-400 font-semibold tracking-wide uppercase">Đang chọn hợp âm:</span>
+                            <h3 id="current-chord-name" class="text-2xl font-bold text-white">C Major (Đô Trưởng)</h3>
+                            <p id="current-chord-desc" class="text-xs text-slate-400 mt-1">Hợp âm phổ biến hàng đầu trong đệm hát guitar acoustic.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="strumCurrentChord('down')" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-black font-bold text-sm flex items-center gap-2 shadow-lg shadow-brand-500/20 active:scale-95 transition-transform">
+                                <i data-lucide="arrow-down" class="w-4 h-4"></i> Quạt Xuống (Strum)
+                            </button>
+                            <button onclick="arpeggiateCurrentChord()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-darkbg-border text-white font-semibold text-sm flex items-center gap-2 active:scale-95 transition-transform">
+                                <i data-lucide="waves" class="w-4 h-4 text-brand-400"></i> Rải Từng Dây (Arpeggio)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visual Fretboard -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-xs text-slate-400 px-2 font-mono">
+                            <span>Dây 6 (E2 - Trầm)</span>
+                            <span>Sơ đồ bấm cần đàn (Fret 1 đến 4)</span>
+                            <span>Dây 1 (E4 - Cao)</span>
+                        </div>
+                        
+                        <div class="fretboard-bg border-2 border-amber-950/60 rounded-xl p-4 sm:p-6 overflow-x-auto shadow-2xl relative">
+                            <!-- Fret Markers / Numbers -->
+                            <div class="grid grid-cols-5 gap-0 text-center text-xs font-bold text-brand-500/70 border-b border-amber-900/40 pb-2 mb-2 font-mono">
+                                <div>OPEN (Dây Buông)</div>
+                                <div>FRET 1</div>
+                                <div>FRET 2</div>
+                                <div>FRET 3</div>
+                                <div>FRET 4</div>
+                            </div>
+
+                            <!-- 6 Guitar Strings Graphical Layout -->
+                            <div id="fretboard-strings" class="space-y-4 py-2 relative">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW 2: GUITAR TUNER SIMULATOR -->
+                <div id="sim-tuner-view" class="hidden space-y-8">
+                    <div class="text-center space-y-2">
+                        <h3 class="text-xl font-bold text-white">Bộ Chỉnh Dây Đàn Chuẩn E Standard</h3>
+                        <p class="text-xs text-slate-400">Bấm từng dây bên dưới để nghe âm thanh tần số chuẩn. So sánh với tiếng đàn thực tế của bạn.</p>
+                    </div>
+
+                    <!-- Visual Pitch Gauge Indicator -->
+                    <div class="max-w-md mx-auto bg-slate-900 p-6 rounded-2xl border border-darkbg-border text-center space-y-4">
+                        <div class="text-xs text-slate-400 tracking-widest uppercase font-mono">Trạng thái tần số</div>
+                        <div id="tuner-note-display" class="text-5xl font-extrabold text-brand-400 font-mono">--</div>
+                        <div id="tuner-freq-display" class="text-sm text-slate-400 font-mono">0.00 Hz</div>
+                        
+                        <!-- Dynamic Tuner Meter Bar -->
+                        <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden relative border border-slate-700">
+                            <div id="tuner-needle" class="absolute top-0 bottom-0 w-2 bg-brand-500 rounded-full left-1/2 -translate-x-1/2 transition-all duration-300 shadow-md"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+                            <span>-50 cents (Giảm)</span>
+                            <span class="text-emerald-400 font-bold">IN TUNE (Chuẩn)</span>
+                            <span>+50 cents (Tăng)</span>
+                        </div>
+                    </div>
+
+                    <!-- 6 Tuning Strings Buttons Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <button onclick="playTunerNote(0)" class="p-4 rounded-xl bg-slate-900 hover:bg-brand-500/10 border border-darkbg-border hover:border-brand-500 text-center transition-all group">
+                            <div class="text-xs text-slate-400 group-hover:text-brand-400 font-semibold">Dây 6</div>
+                            <div class="text-2xl font-black text-white my-1">E2</div>
+                            <div class="text-[11px] text-slate-500 font-mono">82.41 Hz</div>
+                        </button>
+                        <button onclick="playTunerNote(1)" class="p-4 rounded-xl bg-slate-900 hover:bg-brand-500/10 border border-darkbg-border hover:border-brand-500 text-center transition-all group">
+                            <div class="text-xs text-slate-400 group-hover:text-brand-400 font-semibold">Dây 5</div>
+                            <div class="text-2xl font-black text-white my-1">A2</div>
+                            <div class="text-[11px] text-slate-500 font-mono">110.00 Hz</div>
+                        </button>
+                        <button onclick="playTunerNote(2)" class="p-4 rounded-xl bg-slate-900 hover:bg-brand-500/10 border border-darkbg-border hover:border-brand-500 text-center transition-all group">
+                            <div class="text-xs text-slate-400 group-hover:text-brand-400 font-semibold">Dây 4</div>
+                            <div class="text-2xl font-black text-white my-1">D3</div>
+                            <div class="text-[11px] text-slate-500 font-mono">146.83 Hz</div>
+                        </button>
+                        <button onclick="playTunerNote(3)" class="p-4 rounded-xl bg-slate-900 hover:bg-brand-500/10 border border-darkbg-border hover:border-brand-500 text-center transition-all group">
+                            <div class="text-xs text-slate-400 group-hover:text-brand-400 font-semibold">Dây 3</div>
+                            <div class="text-2xl font-black text-white my-1">G3</div>
+                            <div class="text-[11px] text-slate-500 font-mono">196.00 Hz</div>
+                        </button>
+                        <button onclick="playTunerNote(4)" class="p-4 rounded-xl bg-slate-900 hover:bg-brand-500/10 border border-darkbg-border hover:border-brand-500 text-center transition-all group">
+                            <div class="text-xs text-slate-400 group-hover:text-brand-400 font-semibold">Dây 2</div>
+                            <div class="text-2xl font-black text-white my-1">B3</div>
+                            <div class="text-[11px] text-slate-500 font-mono">246.94 Hz</div>
+                        </button>
+                        <button onclick="playTunerNote(5)" class="p-4 rounded-xl bg-slate-900 hover:bg-brand-500/10 border border-darkbg-border hover:border-brand-500 text-center transition-all group">
+                            <div class="text-xs text-slate-400 group-hover:text-brand-400 font-semibold">Dây 1</div>
+                            <div class="text-2xl font-black text-white my-1">E4</div>
+                            <div class="text-[11px] text-slate-500 font-mono">329.63 Hz</div>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: GUITAR COURSES -->
+    <section id="courses" class="py-20 px-4 bg-darkbg-base">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center space-y-3">
+                <div class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Chương Trình Đào Tạo Bài Bản</div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Khóa Học Guitar Lộ Trình Chuẩn</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+                    Từ người chưa biết gì đến guitarist chuyên nghiệp. Phương pháp giảng dạy trực quan, thực hành 80% thời lượng.
+                </p>
+            </div>
+
+            <!-- Course Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Course 1 -->
+                <div class="bg-darkbg-card border border-darkbg-border rounded-2xl overflow-hidden hover:border-brand-500/40 transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-slate-800 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=800&q=80" alt="Guitar Acoustic" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand-500 text-black font-extrabold text-xs px-3 py-1 rounded-full uppercase">Bán Chạy Nhất</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span><i data-lucide="clock" class="w-3.5 h-3.5 inline mr-1"></i> 2.5 Tháng (20 Buổi)</span>
+                                <span class="text-emerald-400 font-semibold">Cơ Bản - Nhập Môn</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">Guitar Đệm Hát Căn Bản</h3>
+                            <p class="text-slate-400 text-sm line-clamp-3">
+                                Thành thạo 15+ nhịp điệu phổ biến (Ballad, Disco, Bolero, Valse), bấm nhuần nhuyễn 20 hợp âm cơ bản & tự đệm hát 50+ bài hát yêu thích.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-darkbg-border">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Thực hành chuyển hợp âm mượt mà</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Cách quạt chả & rải âm tiết tấu</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Tặng Ebook 100 bài hát đệm chuẩn</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-darkbg-border/40 mt-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-500 line-through">2.000.000đ</span>
+                            <div class="text-xl font-extrabold text-brand-400">1.490.000đ</div>
+                        </div>
+                        <button onclick="openRegisterModal('Guitar Đệm Hát Căn Bản')" class="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-black font-bold text-sm shadow-md transition-all">
+                            Học Thử Miễn Phí
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="bg-darkbg-card border border-darkbg-border rounded-2xl overflow-hidden hover:border-brand-500/40 transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-slate-800 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=800&q=80" alt="Fingerstyle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-amber-600 text-white font-extrabold text-xs px-3 py-1 rounded-full uppercase">Nâng Cao</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span><i data-lucide="clock" class="w-3.5 h-3.5 inline mr-1"></i> 3 Tháng (24 Buổi)</span>
+                                <span class="text-brand-400 font-semibold">Nâng Cao</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">Fingerstyle & Solo Độc Tấu</h3>
+                            <p class="text-slate-400 text-sm line-clamp-3">
+                                Làm chủ kỹ thuật Slap, Harmonics (Bồi âm), Percussive Fingerstyle kết hợp cảm âm giai điệu để tự soạn bản solo Fingerstyle ấn tượng.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-darkbg-border">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Làm chủ kỹ thuật gõ thùng (Percussion)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Đọc TAB & Độc tấu tác phẩm phức tạp</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Kỹ thuật thu âm Guitar tại nhà</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-darkbg-border/40 mt-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-500 line-through">3.200.000đ</span>
+                            <div class="text-xl font-extrabold text-brand-400">2.490.000đ</div>
+                        </div>
+                        <button onclick="openRegisterModal('Fingerstyle & Solo Độc Tấu')" class="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-black font-bold text-sm shadow-md transition-all">
+                            Học Thử Miễn Phí
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="bg-darkbg-card border border-darkbg-border rounded-2xl overflow-hidden hover:border-brand-500/40 transition-all group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-slate-800 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?auto=format&fit=crop&w=800&q=80" alt="Electric Guitar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-purple-600 text-white font-extrabold text-xs px-3 py-1 rounded-full uppercase">Chuyên Sâu</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span><i data-lucide="clock" class="w-3.5 h-3.5 inline mr-1"></i> 3 Tháng (24 Buổi)</span>
+                                <span class="text-purple-400 font-semibold">Chuyên Chuyển Sâu</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-brand-400 transition-colors">Guitar Điện, Rock & Blues Solo</h3>
+                            <p class="text-slate-400 text-sm line-clamp-3">
+                                Khám phá thế giới Guitar Điện: Pentatonic scale, Bending, Tapping, Sweep Picking, cấu hình Efex Effect Pedal & Amp simulator.
+                            </p>
+                            <ul class="space-y-2 text-xs text-slate-300 pt-2 border-t border-darkbg-border">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Tốc độ ngón & kỹ thuật Lead Solo</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Am hiểu hiệu ứng Sound & Tone Amp</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500"></i> Tăng ngẫu hứng Improvisation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-darkbg-border/40 mt-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-500 line-through">3.800.000đ</span>
+                            <div class="text-xl font-extrabold text-brand-400">2.990.000đ</div>
+                        </div>
+                        <button onclick="openRegisterModal('Guitar Điện, Rock & Blues Solo')" class="px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-black font-bold text-sm shadow-md transition-all">
+                            Học Thử Miễn Phí
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SHOWROOM & SHOP -->
+    <section id="showroom" class="py-20 px-4 bg-slate-950 border-t border-darkbg-border">
+        <div class="max-w-7xl mx-auto space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Nhập Khẩu & Phân Phối Chính Hãng</div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Guitar Showroom</h2>
+                </div>
+                
+                <!-- Category Filter -->
+                <div class="flex flex-wrap gap-2" id="shop-filters">
+                    <button onclick="filterShop('all', this)" class="shop-filter-btn active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-500 text-black">Tất Cả</button>
+                    <button onclick="filterShop('acoustic', this)" class="shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-darkbg-border text-slate-300 hover:text-white">Acoustic</button>
+                    <button onclick="filterShop('electric', this)" class="shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-darkbg-border text-slate-300 hover:text-white">Guitar Điện</button>
+                    <button onclick="filterShop('classic', this)" class="shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-darkbg-border text-slate-300 hover:text-white">Classic</button>
+                    <button onclick="filterShop('accessory', this)" class="shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-darkbg-border text-slate-300 hover:text-white">Phụ Kiện</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="shop-products-grid">
+                <!-- Products injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: BLOG & TIPS -->
+    <section id="blog" class="py-20 px-4 bg-darkbg-base">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center space-y-3">
+                <div class="text-brand-500 font-semibold text-sm uppercase tracking-wider">Chia Sẻ Kiến Thức</div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Góc Kinh Nghiệm Guitar</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">Mẹo tập luyện, bảo quản và tư vấn chọn đàn từ các chuyên gia giàu kinh nghiệm.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Post 1 -->
+                <article class="bg-darkbg-card border border-darkbg-border rounded-2xl overflow-hidden hover:border-brand-500/40 transition-all group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Mẹo tập guitar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="text-xs text-brand-400 font-semibold">Kỹ Thuật Tập Luyện</div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-brand-400 transition-colors">5 Mẹo Luyện Ngón Tốc Độ Cho Người Mới Đau Dây</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Bí quyết giúp ngón tay bớt đau, hình thành chai tay chuẩn xác và tăng khả năng giãn ngón khi bấm hợp âm khó...
+                        </p>
+                        <div class="pt-2 flex items-center justify-between text-xs text-slate-500">
+                            <span>4 phút đọc</span>
+                            <span class="text-slate-300 font-medium group-hover:text-brand-400 flex items-center gap-1">Đọc bài <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="bg-darkbg-card border border-darkbg-border rounded-2xl overflow-hidden hover:border-brand-500/40 transition-all group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&w=800&q=80" alt="Chọn đàn guitar" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="text-xs text-brand-400 font-semibold">Tư Vấn Thiết Bị</div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-brand-400 transition-colors">Nên Chọn Guitar Acoustic Hay Classic Khi Mới Bắt Đầu?</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Phân tích sự khác biệt về dây kim loại vs dây nylon, cần đàn rộng hẹp và chất âm phù hợp từng dòng nhạc...
+                        </p>
+                        <div class="pt-2 flex items-center justify-between text-xs text-slate-500">
+                            <span>6 phút đọc</span>
+                            <span class="text-slate-300 font-medium group-hover:text-brand-400 flex items-center gap-1">Đọc bài <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="bg-darkbg-card border border-darkbg-border rounded-2xl overflow-hidden hover:border-brand-500/40 transition-all group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80" alt="Bảo quản đàn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <div class="text-xs text-brand-400 font-semibold">Bảo Trì Đàn</div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-brand-400 transition-colors">Cách Bảo Quản Dây Đàn & Cần Đàn Trong Khí Hậu Việt Nam</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Khí hậu nóng ẩm có thể làm rỉ dây và cong cần đàn. Hướng dẫn sử dụng gói hút ẩm và lau chùi phím đàn đúng cách...
+                        </p>
+                        <div class="pt-2 flex items-center justify-between text-xs text-slate-500">
+                            <span>5 phút đọc</span>
+                            <span class="text-slate-300 font-medium group-hover:text-brand-400 flex items-center gap-1">Đọc bài <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: WORDPRESS INTEGRATION GUIDE -->
+    <section id="wordpress-guide" class="py-20 px-4 bg-slate-950 border-t border-darkbg-border">
+        <div class="max-w-6xl mx-auto space-y-10">
+            <div class="text-center space-y-3">
+                <div class="text-amber-400 font-semibold text-sm uppercase tracking-wider flex items-center justify-center gap-1.5">
+                    <i data-lucide="layout" class="w-4 h-4"></i> Hướng Dẫn Kỹ Thuật Cho Dev / Web Admin
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Đưa Trang Web Này Lên WordPress</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+                    Lộ trình chuẩn từng bước để tái tạo trang web Guitar chuyên nghiệp, bán đàn & bán khóa học trên nền tảng WordPress.
+                </p>
+            </div>
+
+            <!-- Accordion / Step-by-Step Guide Card -->
+            <div class="bg-darkbg-card border border-darkbg-border rounded-2xl p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Step 1 -->
+                    <div class="p-5 rounded-xl bg-slate-900 border border-darkbg-border space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500 text-black font-black flex items-center justify-center text-sm">01</div>
+                        <h3 class="text-lg font-bold text-white">Chọn Theme Chuẩn SEO & Đẹp</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Nên dùng <strong class="text-white">Astra Pro</strong>, <strong class="text-white">Flatsome</strong> (nếu chuyên bán đàn WooCommerce) hoặc <strong class="text-white">Blocksy</strong>. Các theme này cực nhẹ, hỗ trợ Dark Mode và tùy biến Header/Footer dễ dàng.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="p-5 rounded-xl bg-slate-900 border border-darkbg-border space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500 text-black font-black flex items-center justify-center text-sm">02</div>
+                        <h3 class="text-lg font-bold text-white">Bộ Plugin Cần Thiết</h3>
+                        <ul class="text-xs text-slate-400 space-y-1.5 list-disc list-inside">
+                            <li><strong class="text-slate-200">Elementor Pro</strong>: Dựng giao diện Drag-and-Drop.</li>
+                            <li><strong class="text-slate-200">WooCommerce</strong>: Quản lý Showroom, giỏ hàng, thanh toán MoMo/VNPay.</li>
+                            <li><strong class="text-slate-200">Tutor LMS / LearnDash</strong>: Bán & quản lý khóa học guitar online.</li>
+                            <li><strong class="text-slate-200">WPForms / Fluent Forms</strong>: Form đăng ký tư vấn.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="p-5 rounded-xl bg-slate-900 border border-darkbg-border space-y-3">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500 text-black font-black flex items-center justify-center text-sm">03</div>
+                        <h3 class="text-lg font-bold text-white">Nhúng Bộ Virtual Guitar JS</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Dùng Elementor kéo Widget <code class="text-brand-400 bg-slate-950 px-1 py-0.5 rounded">HTML Code</code> vào trang chủ và dán toàn bộ đoạn script Web Audio API của công cụ mô phỏng đệm đàn vào.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Code Snippet Box -->
+                <div class="p-4 rounded-xl bg-slate-950 border border-darkbg-border space-y-2">
+                    <div class="flex items-center justify-between text-xs font-mono text-slate-400">
+                        <span>Mẫu Shortcode CSS Custom Dark Theme (WordPress Additional CSS):</span>
+                        <button onclick="copyWpCss()" class="text-brand-400 hover:underline flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép CSS
+                        </button>
+                    </div>
+                    <pre class="text-[11px] font-mono text-amber-200/90 overflow-x-auto p-3 bg-slate-900/50 rounded-lg">
+/* WordPress Dark Obsidian & Gold Amber Palette */
+body { background-color: #0B0F17 !important; color: #E2E8F0; }
+.wp-block-button__link { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: bold; border-radius: 12px; }
+.woocommerce-card { background-color: #131A27; border: 1px solid #232D3F; border-radius: 16px; }</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT & CONSULTATION FORM -->
+    <section id="contact" class="py-20 px-4 bg-darkbg-base relative">
+        <div class="max-w-4xl mx-auto bg-gradient-to-b from-darkbg-card to-slate-950 border border-darkbg-border rounded-3xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-60 h-60 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-center space-y-3 mb-10">
+                <span class="px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold">Tư Vấn Trực Tiếp 24/7</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Đăng Ký Tư Vấn & Học Thử</h2>
+                <p class="text-slate-400 text-sm max-w-lg mx-auto">Để lại thông tin, đội ngũ giảng viên & tư vấn viên sẽ gọi lại cho bạn trong vòng 15 phút.</p>
+            </div>
+
+            <form id="consult-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Họ & Tên của bạn *</label>
+                        <input type="text" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-darkbg-border text-white text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Số điện thoại / Zalo *</label>
+                        <input type="tel" required placeholder="0912 345 678" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-darkbg-border text-white text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Nhu cầu chính</label>
+                        <select id="form-interest" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-darkbg-border text-white text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            <option value="Đăng ký học Guitar đệm hát">Đăng ký học Guitar đệm hát</option>
+                            <option value="Đăng ký học Fingerstyle">Đăng ký học Fingerstyle</option>
+                            <option value="Đăng ký học Guitar điện">Đăng ký học Guitar điện</option>
+                            <option value="Tư vấn mua đàn Guitar">Tư vấn mua đàn Guitar</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Hình thức học mong muốn</label>
+                        <select class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-darkbg-border text-white text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            <option>Học Online Trực Tuyến (1 kèm 1)</option>
+                            <option>Học Tại Center (Hà Nội / TP.HCM)</option>
+                            <option>Học Qua Video Bài Giảng Cung Cấp Sẵn</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-2">Ghi chú thêm (nếu có)</label>
+                    <textarea rows="3" placeholder="Ví dụ: Chưa từng học guitar bao giờ, muốn học vào buổi tối..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-darkbg-border text-white text-sm focus:outline-none focus:border-brand-500 transition-colors"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-400 hover:to-brand-500 text-black font-extrabold text-base shadow-lg shadow-brand-500/25 transition-all hover:scale-[1.01] active:scale-[0.99]">
+                    Gửi Đăng Ký Tư Vấn Miễn Phí
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-darkbg-border py-12 px-4 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center text-black font-extrabold">
+                        <i data-lucide="music-4" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-lg font-bold text-white">GUITAR MASTER</span>
+                </div>
+                <p class="leading-relaxed">Trung tâm đào tạo Guitar & Cung cấp nhạc cụ cao cấp hàng đầu Việt Nam.</p>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-3">Liên Kết Nhanh</h4>
+                <ul class="space-y-2">
+                    <li><a href="#simulator" class="hover:text-brand-400">Virtual Guitar Simulator</a></li>
+                    <li><a href="#courses" class="hover:text-brand-400">Khóa Học Guitar</a></li>
+                    <li><a href="#showroom" class="hover:text-brand-400">Showroom Sản Phẩm</a></li>
+                    <li><a href="#wordpress-guide" class="hover:text-brand-400">Hướng Dẫn WordPress</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-3">Địa Chỉ Showroom</h4>
+                <p>📍 CS1: 123 Nguyễn Trãi, Thanh Xuân, Hà Nội</p>
+                <p class="mt-2">📍 CS2: 456 Điện Biên Phủ, Q.3, TP. Hồ Chí Minh</p>
+                <p class="mt-2">📞 Hotline: 0988.123.456</p>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-3">Kết Nối Với Chúng Tôi</h4>
+                <div class="flex gap-3">
+                    <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-darkbg-border flex items-center justify-center text-slate-300 hover:text-brand-400"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-darkbg-border flex items-center justify-center text-slate-300 hover:text-brand-400"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-lg bg-slate-900 border border-darkbg-border flex items-center justify-center text-slate-300 hover:text-brand-400"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-darkbg-border/60 mt-8 pt-6 text-center text-slate-600">
+            © 2026 Guitar Master Vietnam. All rights reserved. Built for Guitar Enthusiasts.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC ENGINE -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // -------------------------------------------------------------
+        // WEB AUDIO API REALTIME SYNTHESIZER FOR GUITAR TONES
+        // -------------------------------------------------------------
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        /**
+         * Synthesizes a warm acoustic guitar pluck sound using Web Audio API
+         */
+        function playPluckSound(freq, duration = 2.2) {
+            if (!freq || freq <= 0) return;
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                // Main pluck oscillator
+                const osc = ctx.createOscillator();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+
+                // Upper harmonic for metallic acoustic string bite
+                const oscHarmonic = ctx.createOscillator();
+                oscHarmonic.type = 'sawtooth';
+                oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+                // Gains
+                const gainMain = ctx.createGain();
+                const gainHarmonic = ctx.createGain();
+                const masterGain = ctx.createGain();
+
+                // Pluck Attack Envelope
+                gainMain.gain.setValueAtTime(0.8, now);
+                gainMain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                gainHarmonic.gain.setValueAtTime(0.25, now);
+                gainHarmonic.gain.exponentialRampToValueAtTime(0.0001, now + (duration * 0.4));
+
+                masterGain.gain.setValueAtTime(0.7, now);
+
+                // Lowpass filter to simulate wood body damping
+                const bodyFilter = ctx.createBiquadFilter();
+                bodyFilter.type = 'lowpass';
+                bodyFilter.frequency.setValueAtTime(Math.min(freq * 4, 3200), now);
+                bodyFilter.frequency.exponentialRampToValueAtTime(Math.min(freq * 1.2, 700), now + duration);
+
+                // Connections
+                osc.connect(gainMain);
+                oscHarmonic.connect(gainHarmonic);
+
+                gainMain.connect(bodyFilter);
+                gainHarmonic.connect(bodyFilter);
+
+                bodyFilter.connect(masterGain);
+                masterGain.connect(ctx.destination);
+
+                // Start & Stop
+                osc.start(now);
+                oscHarmonic.start(now);
+
+                osc.stop(now + duration);
+                oscHarmonic.stop(now + duration);
+            } catch (e) {
+                console.error("Audio error:", e);
+            }
+        }
+
+        // -------------------------------------------------------------
+        // CHORD & FRETBOARD DATA
+        // -------------------------------------------------------------
+        // Base string frequencies for 6th to 1st string (E2, A2, D3, G3, B3, E4)
+        const baseStringFreqs = [82.41, 110.00, 146.83, 196.00, 246.94, 329.63];
+
+        const chordsData = {
+            'C': {
+                name: 'C Major (Đô Trưởng)',
+                frets: ['x', 3, 2, 0, 1, 0], // String 6 -> String 1
+                fingers: ['-', '3', '2', '0', '1', '0'],
+                desc: 'Hợp âm Đô Trưởng truyền thống, rất mượt cho đệm hát Pop/Ballad.'
+            },
+            'G': {
+                name: 'G Major (Sol Trưởng)',
+                frets: [3, 2, 0, 0, 0, 3],
+                fingers: ['2', '1', '0', '0', '0', '3'],
+                desc: 'Hợp âm Sol Trưởng âm vực rộng, tiếng vang mộc mạc.'
+            },
+            'Am': {
+                name: 'A Minor (La Thứ)',
+                frets: ['x', 0, 2, 2, 1, 0],
+                fingers: ['-', '0', '2', '3', '1', '0'],
+                desc: 'Hợp âm La Thứ u uất, dễ bấm hàng đầu cho người mới.'
+            },
+            'Em': {
+                name: 'E Minor (Mi Thứ)',
+                frets: [0, 2, 2, 0, 0, 0],
+                fingers: ['0', '2', '3', '0', '0', '0'],
+                desc: 'Chỉ cần bấm 2 ngón tay, âm vang trầm ấm đầy đặn.'
+            },
+            'F': {
+                name: 'F Major (Pha Trưởng - Thế Chặn)',
+                frets: [1, 3, 3, 2, 1, 1],
+                fingers: ['1', '3', '4', '2', '1', '1'],
+                desc: 'Thử thách chặn trọn Fret 1, tạo nền tảng ngón tay vững chắc.'
+            },
+            'D': {
+                name: 'D Major (Rê Trưởng)',
+                frets: ['x', 'x', 0, 2, 3, 2],
+                fingers: ['-', '-', '0', '1', '3', '2'],
+                desc: 'Âm thanh tươi sáng rực rỡ phát ra từ dây Rê (D3).'
+            },
+            'Dm': {
+                name: 'D Minor (Rê Thứ)',
+                frets: ['x', 'x', 0, 2, 3, 1],
+                fingers: ['-', '-', '0', '2', '3', '1'],
+                desc: 'Hợp âm Rê Thứ mang sắc thái trầm lắng, nhiều cảm xúc.'
+            }
+        };
+
+        let currentChordKey = 'C';
+
+        // Calculate pitch frequency based on string index & fret number
+        function getFreqForStringFret(stringIdx, fret) {
+            if (fret === 'x' || fret === '-') return 0;
+            const fretNum = parseInt(fret, 10);
+            return baseStringFreqs[stringIdx] * Math.pow(2, fretNum / 12);
+        }
+
+        // Render Chord Buttons
+        function renderChordButtons() {
+            const container = document.getElementById('chord-buttons-container');
+            container.innerHTML = '';
+            
+            Object.keys(chordsData).forEach(key => {
+                const isSelected = key === currentChordKey;
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-xl text-sm font-black transition-all ${
+                    isSelected 
+                    ? 'bg-brand-500 text-black shadow-lg shadow-brand-500/30 scale-105' 
+                    : 'bg-slate-900 border border-darkbg-border text-slate-300 hover:border-brand-500/50 hover:text-white'
+                }`;
+                btn.innerText = key;
+                btn.onclick = () => selectChord(key);
+                container.appendChild(btn);
+            });
+        }
+
+        // Select active chord
+        function selectChord(key) {
+            currentChordKey = key;
+            const data = chordsData[key];
+            document.getElementById('current-chord-name').innerText = data.name;
+            document.getElementById('current-chord-desc').innerText = data.desc;
+            
+            renderChordButtons();
+            renderFretboard();
+            strumCurrentChord('down');
+        }
+
+        // Render Interactive Fretboard Visual
+        function renderFretboard() {
+            const container = document.getElementById('fretboard-strings');
+            container.innerHTML = '';
+            const chord = chordsData[currentChordKey];
+
+            // 6 Strings (from 6th down to 1st)
+            for (let s = 0; s < 6; s++) {
+                const fretPos = chord.frets[s];
+                const finger = chord.fingers[s];
+                const freq = getFreqForStringFret(s, fretPos);
+
+                const stringRow = document.createElement('div');
+                stringRow.className = "flex items-center h-10 relative group cursor-pointer";
+                stringRow.onclick = () => playSingleString(s, fretPos);
+
+                // String thickness visual
+                const thickness = 6 - s * 0.7; // thicker low E, thinner high E
+
+                stringRow.innerHTML = `
+                    <!-- String Title -->
+                    <div class="w-16 text-xs font-mono font-bold text-slate-400">Dây ${6-s}</div>
+
+                    <!-- Fret Slots Grid -->
+                    <div class="flex-1 grid grid-cols-5 gap-0 items-center h-full relative">
+                        <!-- Background string wire -->
+                        <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 bg-amber-200/40 z-0 transition-transform group-hover:scale-y-125" style="height: ${thickness}px;"></div>
+
+                        <!-- Open Fret (0) -->
+                        <div class="z-10 flex items-center justify-center">
+                            ${fretPos === 0 ? `<span class="w-6 h-6 rounded-full bg-brand-500 text-black text-xs font-extrabold flex items-center justify-center shadow-md">0</span>` : ''}
+                            ${fretPos === 'x' ? `<span class="text-rose-500 font-extrabold text-sm">✕</span>` : ''}
+                        </div>
+
+                        <!-- Fret 1 -->
+                        <div class="z-10 flex items-center justify-center border-l border-amber-800/40 h-full">
+                            ${fretPos === 1 ? `<span class="w-6 h-6 rounded-full bg-brand-500 text-black text-xs font-extrabold flex items-center justify-center shadow-md">${finger}</span>` : ''}
+                        </div>
+
+                        <!-- Fret 2 -->
+                        <div class="z-10 flex items-center justify-center border-l border-amber-800/40 h-full">
+                            ${fretPos === 2 ? `<span class="w-6 h-6 rounded-full bg-brand-500 text-black text-xs font-extrabold flex items-center justify-center shadow-md">${finger}</span>` : ''}
+                        </div>
+
+                        <!-- Fret 3 -->
+                        <div class="z-10 flex items-center justify-center border-l border-amber-800/40 h-full">
+                            ${fretPos === 3 ? `<span class="w-6 h-6 rounded-full bg-brand-500 text-black text-xs font-extrabold flex items-center justify-center shadow-md">${finger}</span>` : ''}
+                        </div>
+
+                        <!-- Fret 4 -->
+                        <div class="z-10 flex items-center justify-center border-l border-amber-800/40 h-full">
+                            ${fretPos === 4 ? `<span class="w-6 h-6 rounded-full bg-brand-500 text-black text-xs font-extrabold flex items-center justify-center shadow-md">${finger}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(stringRow);
+            }
+        }
+
+        // Strum down action
+        function strumCurrentChord(direction = 'down') {
+            const chord = chordsData[currentChordKey];
+            const strings = [0, 1, 2, 3, 4, 5];
+            if (direction === 'up') strings.reverse();
+
+            strings.forEach((sIndex, delayIndex) => {
+                const fret = chord.frets[sIndex];
+                if (fret !== 'x') {
+                    const freq = getFreqForStringFret(sIndex, fret);
+                    setTimeout(() => {
+                        playPluckSound(freq, 2.0);
+                    }, delayIndex * 35); // 35ms pick strum gap
+                }
+            });
+        }
+
+        // Arpeggiate action
+        function arpeggiateCurrentChord() {
+            const chord = chordsData[currentChordKey];
+            let step = 0;
+            [0, 1, 2, 3, 4, 5].forEach((sIndex) => {
+                const fret = chord.frets[sIndex];
+                if (fret !== 'x') {
+                    const freq = getFreqForStringFret(sIndex, fret);
+                    setTimeout(() => {
+                        playPluckSound(freq, 2.5);
+                    }, step * 250); // 250ms interval arpeggio
+                    step++;
+                }
+            });
+        }
+
+        function playSingleString(stringIdx, fret) {
+            if (fret === 'x') return;
+            const freq = getFreqForStringFret(stringIdx, fret);
+            playPluckSound(freq, 2.2);
+        }
+
+        // -------------------------------------------------------------
+        // TUNER SIMULATOR LOGIC
+        // -------------------------------------------------------------
+        const tunerNotes = [
+            { note: 'E2', freq: 82.41, desc: 'Dây 6 (Trầm nhất)' },
+            { note: 'A2', freq: 110.00, desc: 'Dây 5' },
+            { note: 'D3', freq: 146.83, desc: 'Dây 4' },
+            { note: 'G3', freq: 196.00, desc: 'Dây 3' },
+            { note: 'B3', freq: 246.94, desc: 'Dây 2' },
+            { note: 'E4', freq: 329.63, desc: 'Dây 1 (Cao nhất)' }
+        ];
+
+        function playTunerNote(idx) {
+            const data = tunerNotes[idx];
+            playPluckSound(data.freq, 3.0);
+
+            document.getElementById('tuner-note-display').innerText = data.note;
+            document.getElementById('tuner-freq-display').innerText = `${data.freq.toFixed(2)} Hz (${data.desc})`;
+
+            // Animate Tuner Needle to center In-tune position
+            const needle = document.getElementById('tuner-needle');
+            needle.style.left = '50%';
+            needle.classList.add('bg-emerald-400');
+            needle.classList.remove('bg-brand-500');
+
+            showToast(`Đang phát âm thanh chuẩn dây ${data.note} (${data.freq}Hz)`);
+        }
+
+        function switchSimTab(tab) {
+            const chordView = document.getElementById('sim-chord-view');
+            const tunerView = document.getElementById('sim-tuner-view');
+            const chordBtn = document.getElementById('tab-chord-btn');
+            const tunerBtn = document.getElementById('tab-tuner-btn');
+
+            if (tab === 'chord') {
+                chordView.classList.remove('hidden');
+                tunerView.classList.add('hidden');
+
+                chordBtn.className = "px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-brand-500 text-black shadow-md";
+                tunerBtn.className = "px-6 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white";
+            } else {
+                chordView.classList.add('hidden');
+                tunerView.classList.remove('hidden');
+
+                tunerBtn.className = "px-6 py-2.5 rounded-lg text-sm font-bold transition-all bg-brand-500 text-black shadow-md";
+                chordBtn.className = "px-6 py-2.5 rounded-lg text-sm font-bold transition-all text-slate-400 hover:text-white";
+            }
+        }
+
+        // -------------------------------------------------------------
+        // SHOWROOM PRODUCTS DATA & FILTERING
+        // -------------------------------------------------------------
+        const products = [
+            {
+                id: 1,
+                name: 'Fender CD-60S Dreadnought',
+                category: 'acoustic',
+                price: '4.850.000đ',
+                img: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
+                desc: 'Mặt thâm gỗ Thông Solid Spruce, âm trầm đầy đặn đặc trưng Fender.'
+            },
+            {
+                id: 2,
+                name: 'Taylor GS Mini Acoustic',
+                category: 'acoustic',
+                price: '14.500.000đ',
+                img: 'https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=600&q=80',
+                desc: 'Dòng Guitar cao cấp thiết kế nhỏ gọn, âm thanh vang như đàn full size.'
+            },
+            {
+                id: 3,
+                name: 'Fender Player Stratocaster Electric',
+                category: 'electric',
+                price: '18.900.000đ',
+                img: 'https://images.unsplash.com/photo-1564186763535-ebb21ef5277f?auto=format&fit=crop&w=600&q=80',
+                desc: 'Huyền thoại Stratocaster với 3 pickup Single-Coil linh hoạt cho Rock/Blues.'
+            },
+            {
+                id: 4,
+                name: 'Ibanez RG Series Standard Electric',
+                category: 'electric',
+                price: '12.800.000đ',
+                img: 'https://images.unsplash.com/photo-1550291652-6ea9114a47b1?auto=format&fit=crop&w=600&q=80',
+                desc: 'Cần đàn Wizard siêu mỏng, tối ưu cho kỹ thuật chạy ngón tốc độ cao.'
+            },
+            {
+                id: 5,
+                name: 'Cordoba C5 Nylon Classical Guitar',
+                category: 'classic',
+                price: '8.900.000đ',
+                img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80',
+                desc: 'Đàn Guitar Classic Tây Ban Nha chuẩn mực, âm dây nylon êm ái.'
+            },
+            {
+                id: 6,
+                name: 'Capo Kim Loại Hợp Kim Nhôm',
+                category: 'accessory',
+                price: '180.000đ',
+                img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80',
+                desc: 'Lực kẹp chuẩn không rặt dây, đệm cao su bảo vệ phím đàn.'
+            },
+            {
+                id: 7,
+                name: 'Dây Đàn D\'Addario EXP16 Phosphor',
+                category: 'accessory',
+                price: '280.000đ',
+                img: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=600&q=80',
+                desc: 'Phủ lớp chống rỉ công nghệ nano, tuổi thọ gấp 4 lần dây thường.'
+            },
+            {
+                id: 8,
+                name: 'Yamaha FG800 Natural',
+                category: 'acoustic',
+                price: '6.200.000đ',
+                img: 'https://images.unsplash.com/photo-1525201548942-d8732f6617a0?auto=format&fit=crop&w=600&q=80',
+                desc: 'Mẫu đàn Acoustic chuẩn mực bán chạy hàng đầu thế giới.'
+            }
+        ];
+
+        function renderShowroom(filter = 'all') {
+            const grid = document.getElementById('shop-products-grid');
+            grid.innerHTML = '';
+
+            const list = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = "bg-darkbg-card border border-darkbg-border rounded-2xl overflow-hidden hover:border-brand-500/40 transition-all group flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="h-44 bg-slate-900 overflow-hidden relative">
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-bold text-white text-base group-hover:text-brand-400 transition-colors">${item.name}</h3>
+                            <p class="text-xs text-slate-400 line-clamp-2">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0 flex items-center justify-between border-t border-darkbg-border/30 mt-3">
+                        <span class="text-brand-400 font-extrabold text-sm">${item.price}</span>
+                        <button onclick="requestGuitarQuote('${item.name}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-brand-500 hover:text-black border border-darkbg-border text-xs font-semibold transition-all">
+                            Xem Chi Tiết
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterShop(cat, btn) {
+            document.querySelectorAll('.shop-filter-btn').forEach(b => {
+                b.className = "shop-filter-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-900 border border-darkbg-border text-slate-300 hover:text-white";
+            });
+            btn.className = "shop-filter-btn active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-500 text-black";
+            renderShowroom(cat);
+        }
+
+        // Modal Action Helpers
+        function openRegisterModal(courseName) {
+            document.getElementById('form-interest').value = `Đăng ký học ${courseName}`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Đã chọn khóa học: ${courseName}. Vui lòng điền thông tin tư vấn.`);
+        }
+
+        function requestGuitarQuote(productName) {
+            document.getElementById('form-interest').value = `Tư vấn mua đàn ${productName}`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Đã chọn sản phẩm: ${productName}. Đang chuyển sang form tư vấn.`);
+        }
+
+        // Form Submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            showToast('✅ Đăng ký thành công! Cố vấn Guitar sẽ liên hệ bạn ngay.', 'success');
+            e.target.reset();
+        }
+
+        // Copy Code Helper
+        function copyWpCss() {
+            const code = `/* WordPress Dark Obsidian & Gold Amber Palette */
+body { background-color: #0B0F17 !important; color: #E2E8F0; }
+.wp-block-button__link { background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: bold; border-radius: 12px; }
+.woocommerce-card { background-color: #131A27; border: 1px solid #232D3F; border-radius: 16px; }`;
+            
+            const dummy = document.createElement('textarea');
+            document.body.appendChild(dummy);
+            dummy.value = code;
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+
+            showToast('Đã sao chép đoạn mã CSS!');
+        }
+
+        // Toast Notification System
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = "px-4 py-3 rounded-xl bg-slate-900 border border-brand-500/50 text-white text-xs font-medium shadow-2xl flex items-center gap-2 transition-all transform translate-y-2 opacity-0 pointer-events-auto";
+            toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-brand-400"></i> ${msg}`;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // INITIAL ONLOAD
+        window.onload = function() {
+            renderChordButtons();
+            renderFretboard();
+            renderShowroom('all');
+        };
+    </script>
+</body>
+</html>
